@@ -245,8 +245,28 @@ on_error:
 int nk2_test_file_header_free(
      void )
 {
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error          = NULL;
+	libnk2_file_header_t *file_header = NULL;
+	int result                        = 0;
+
+	/* Test regular cases
+	 */
+	result = libnk2_file_header_free(
+	          &file_header,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file_header",
+	 file_header );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */

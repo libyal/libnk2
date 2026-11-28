@@ -143,6 +143,7 @@ nk2_test_io_handle_LDADD = \
 	@LIBCERROR_LIBADD@
 
 nk2_test_item_SOURCES = \
+	nk2_test_functions.c nk2_test_functions.h \
 	nk2_test_item.c \
 	nk2_test_libbfio.h \
 	nk2_test_libcerror.h \

@@ -242,8 +242,28 @@ on_error:
 int nk2_test_file_footer_free(
      void )
 {
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error          = NULL;
+	libnk2_file_footer_t *file_footer = NULL;
+	int result                        = 0;
+
+	/* Test regular cases
+	 */
+	result = libnk2_file_footer_free(
+	          &file_footer,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file_footer",
+	 file_footer );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */

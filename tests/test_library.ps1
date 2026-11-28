@@ -41,13 +41,25 @@ Foreach (${TestName} in ${LibraryTestsWithInput} -split " ")
 	{
 		Continue
 	}
-	ForEach ($TestInput in ${TestInputs})
+	If (${TestInputs}.Count -eq 0)
 	{
-		$ResultRun = RunTestBinaryWithInput ${TestExecutablesDirectory} "nk2_test_${TestName}" ${TestInput}
+		$ResultRun = RunTestBinary ${TestExecutablesDirectory} "nk2_test_${TestName}"
 
 		If ((${ResultRun} -ne ${ExitSuccess}) -And (${ResultRun} -ne ${ExitIgnore}))
 		{
 			$Result = ${ResultRun}
+		}
+	}
+	Else
+	{
+		ForEach ($TestInput in ${TestInputs})
+		{
+			$ResultRun = RunTestBinaryWithInput ${TestExecutablesDirectory} "nk2_test_${TestName}" ${TestInput}
+
+			If ((${ResultRun} -ne ${ExitSuccess}) -And (${ResultRun} -ne ${ExitIgnore}))
+			{
+				$Result = ${ResultRun}
+			}
 		}
 	}
 }

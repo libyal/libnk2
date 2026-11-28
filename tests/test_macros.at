@@ -148,41 +148,45 @@ dnl   test_inputs
 m4_define([RUN_TEST_BINARIES_WITH_INPUT],
   [m4_ifblank([$2], [m4_fatal([Missing test names])])
 
-  m4_foreach_w(
-    [test_name],
-    [$2],
+  m4_ifblank(
+    [$3],
+    [RUN_TEST_BINARIES([$1], [$2])],
     [m4_foreach_w(
-      [test_input],
-      [$3],
-      [m4_define([test_options], m4_normalize(get_test_input_value([test_input], 2)))
-      m4_define([test_file], [_strip(get_test_input_value([test_input], 3))])
+      [test_name],
+      [$2],
+      [m4_foreach_w(
+        [test_input],
+        [$3],
+        [m4_define([test_options], m4_normalize(get_test_input_value([test_input], 2)))
+        m4_define([test_file], [_strip(get_test_input_value([test_input], 3))])
 
-      m4_define(
-        [test_binary],
-        [m4_expand(test_prefix[]_test_[]test_name)])dnl
+        m4_define(
+          [test_binary],
+          [m4_expand(test_prefix[]_test_[]test_name)])dnl
 
-      m4_define([sanitized_test_file],
-        [m4_translit([test_file], [[],[],[]"'`\], [______])])
+        m4_define([sanitized_test_file],
+          [m4_translit([test_file], [[],[],[]"'`\], [______])])
 
-      m4_ifblank(
-        test_options,
-        [m4_define(
-          [test_description],
-          [test_binary with input: 'sanitized_test_file'])],
-        [m4_define(
-          [test_description],
-          [test_binary with options: ']test_options[' and input: 'sanitized_test_file'])])
+        m4_ifblank(
+          test_options,
+          [m4_define(
+            [test_description],
+            [test_binary with input: 'sanitized_test_file'])],
+          [m4_define(
+            [test_description],
+            [test_binary with options: ']test_options[' and input: 'sanitized_test_file'])])
 
-      AT_SETUP(test_description)
+        AT_SETUP(test_description)
 
-      AT_SKIP_IF(
-        [test -n "${]$1[}"])
+        AT_SKIP_IF(
+          [test -n "${]$1[}"])
 
-      TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/input/test_file"`
+        TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/input/test_file"`
 
-      AT_CHECK(
-        [ath_fn_run_test_binary test_binary test_options "${TEST_FILE}"])
+        AT_CHECK(
+          [ath_fn_run_test_binary test_binary test_options "${TEST_FILE}"])
 
-      AT_CLEANUP])
+        AT_CLEANUP])
+      ])
     ])
   ])

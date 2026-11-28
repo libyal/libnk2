@@ -37,6 +37,9 @@
 uint8_t nk2_test_mapi_value_string_ascii_data[ 13 ] = {
 	0x4a, 0x6f, 0x61, 0x63, 0x68, 0x69, 0x6d, 0x20, 0x4d, 0x65, 0x74, 0x7a, 0x00 };
 
+uint8_t nk2_test_mapi_value_string_ascii_data2[ 14 ] = {
+	0x4a, 0x6f, 0x61, 0x63, 0x68, 0x69, 0x6d, 0x20, 0x4d, 0x65, 0x74, 0x7a, 0x00, 0x00 };
+
 uint8_t nk2_test_mapi_value_string_unicode_data[ 26 ] = {
 	0x4a, 0x00, 0x6f, 0x00, 0x61, 0x00, 0x63, 0x00, 0x68, 0x00, 0x69, 0x00, 0x6d, 0x00, 0x20, 0x00,
 	0x4d, 0x00, 0x65, 0x00, 0x74, 0x00, 0x7a, 0x00, 0x00, 0x00 };
@@ -130,6 +133,20 @@ int nk2_test_mapi_value_data_contains_zero_bytes(
 	result = libnk2_mapi_value_data_contains_zero_bytes(
 	          nk2_test_mapi_value_string_ascii_data,
 	          13,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_mapi_value_data_contains_zero_bytes(
+	          nk2_test_mapi_value_string_ascii_data2,
+	          14,
 	          &error );
 
 	NK2_TEST_ASSERT_EQUAL_INT(
@@ -324,7 +341,49 @@ int nk2_test_mapi_value_get_data_as_utf8_string_size(
 	 "error",
 	 error );
 
-/* TODO test codepage 65000 UTF-7 */
+	result = libnk2_mapi_value_get_data_as_utf8_string_size(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          1200,
+	          &utf8_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 13 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_mapi_value_get_data_as_utf8_string_size(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          65000,
+	          &utf8_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 13 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	result = libnk2_mapi_value_get_data_as_utf8_string_size(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
@@ -350,6 +409,25 @@ int nk2_test_mapi_value_get_data_as_utf8_string_size(
 
 	/* Test error cases
 	 */
+	result = libnk2_mapi_value_get_data_as_utf8_string_size(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          (size_t) SSIZE_MAX + 1,
+	          1200,
+	          &utf8_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 	result = libnk2_mapi_value_get_data_as_utf8_string_size(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
 	          nk2_test_mapi_value_string_ascii_data,
@@ -504,7 +582,41 @@ int nk2_test_mapi_value_get_data_as_utf8_string(
 	 "error",
 	 error );
 
-/* TODO test codepage 65000 UTF-7 */
+	result = libnk2_mapi_value_get_data_as_utf8_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          1200,
+	          utf8_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_mapi_value_get_data_as_utf8_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          65000,
+	          utf8_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	result = libnk2_mapi_value_get_data_as_utf8_string(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
@@ -526,6 +638,47 @@ int nk2_test_mapi_value_get_data_as_utf8_string(
 
 	/* Test error cases
 	 */
+	result = libnk2_mapi_value_get_data_as_utf8_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          (size_t) SSIZE_MAX + 1,
+	          1200,
+	          utf8_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_mapi_value_get_data_as_utf8_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          LIBNK2_CODEPAGE_WINDOWS_1252,
+	          utf8_string,
+	          0,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 	result = libnk2_mapi_value_get_data_as_utf8_string(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
 	          nk2_test_mapi_value_string_ascii_data,
@@ -722,7 +875,49 @@ int nk2_test_mapi_value_get_data_as_utf16_string_size(
 	 "error",
 	 error );
 
-/* TODO test codepage 65000 UTF-7 */
+	result = libnk2_mapi_value_get_data_as_utf16_string_size(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          1200,
+	          &utf16_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_string_size",
+	 utf16_string_size,
+	 (size_t) 13 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_mapi_value_get_data_as_utf16_string_size(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          65000,
+	          &utf16_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_string_size",
+	 utf16_string_size,
+	 (size_t) 13 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	result = libnk2_mapi_value_get_data_as_utf16_string_size(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
@@ -748,6 +943,25 @@ int nk2_test_mapi_value_get_data_as_utf16_string_size(
 
 	/* Test error cases
 	 */
+	result = libnk2_mapi_value_get_data_as_utf16_string_size(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          (size_t) SSIZE_MAX + 1,
+	          1200,
+	          &utf16_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 	result = libnk2_mapi_value_get_data_as_utf16_string_size(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
 	          nk2_test_mapi_value_string_ascii_data,
@@ -902,7 +1116,41 @@ int nk2_test_mapi_value_get_data_as_utf16_string(
 	 "error",
 	 error );
 
-/* TODO test codepage 65000 UTF-7 */
+	result = libnk2_mapi_value_get_data_as_utf16_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          1200,
+	          utf16_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_mapi_value_get_data_as_utf16_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          65000,
+	          utf16_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	result = libnk2_mapi_value_get_data_as_utf16_string(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
@@ -924,6 +1172,47 @@ int nk2_test_mapi_value_get_data_as_utf16_string(
 
 	/* Test error cases
 	 */
+	result = libnk2_mapi_value_get_data_as_utf16_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          (size_t) SSIZE_MAX + 1,
+	          1200,
+	          utf16_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_mapi_value_get_data_as_utf16_string(
+	          LIBNK2_VALUE_TYPE_STRING_ASCII,
+	          nk2_test_mapi_value_string_ascii_data,
+	          13,
+	          LIBNK2_CODEPAGE_WINDOWS_1252,
+	          utf16_string,
+	          0,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 	result = libnk2_mapi_value_get_data_as_utf16_string(
 	          LIBNK2_VALUE_TYPE_STRING_ASCII,
 	          nk2_test_mapi_value_string_ascii_data,

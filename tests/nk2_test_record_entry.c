@@ -47,14 +47,28 @@ uint8_t nk2_test_record_entry_32bit_integer_data1[ 16 ] = {
 uint8_t nk2_test_record_entry_float_32bit_data1[ 16 ] = {
 	0x04, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
+uint8_t nk2_test_record_entry_double_64bit_data1[ 16 ] = {
+	0x05, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t nk2_test_record_entry_currency_data1[ 16 ] = {
+	0x06, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
 uint8_t nk2_test_record_entry_floatingtime_data1[ 16 ] = {
 	0x07, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t nk2_test_record_entry_error_32bit_data1[ 16 ] = {
+	0x0a, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
 uint8_t nk2_test_record_entry_boolean_data1[ 16 ] = {
 	0x0b, 0x00, 0x02, 0x60, 0x94, 0xfd, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00 };
 
 uint8_t nk2_test_record_entry_64bit_integer_data1[ 16 ] = {
 	0x14, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t nk2_test_record_entry_string_ascii_data1[ 33 ] = {
+	0x1e, 0x00, 0xf6, 0x5f, 0x00, 0x00, 0x4c, 0x29, 0xd6, 0x11, 0x26, 0x02, 0x00, 0x00, 0x00, 0x00,
+	0x0d, 0x00, 0x00, 0x00, 0x4a, 0x6f, 0x61, 0x63, 0x68, 0x69, 0x6d, 0x20, 0x4d, 0x65, 0x74, 0x7a,
+	0x00 };
 
 uint8_t nk2_test_record_entry_string_unicode_data1[ 46 ] = {
 	0x1f, 0x00, 0xf6, 0x5f, 0x00, 0x00, 0x4c, 0x29, 0xd6, 0x11, 0x26, 0x02, 0x00, 0x00, 0x00, 0x00,
@@ -63,6 +77,20 @@ uint8_t nk2_test_record_entry_string_unicode_data1[ 46 ] = {
 
 uint8_t nk2_test_record_entry_filetime_data1[ 16 ] = {
 	0x40, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t nk2_test_record_entry_guid_data1[ 16 ] = {
+	0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10 };
+
+uint8_t nk2_test_record_entry_error_data1[ 16 ] = {
+	0xff, 0xff, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t nk2_test_record_entry_error_data2[ 20 ] = {
+	0x1f, 0x00, 0xf6, 0x5f, 0x00, 0x00, 0x4c, 0x29, 0xd6, 0x11, 0x26, 0x02, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00 };
+
+uint8_t nk2_test_record_entry_error_data3[ 20 ] = {
+	0x1f, 0x00, 0xf6, 0x5f, 0x00, 0x00, 0x4c, 0x29, 0xd6, 0x11, 0x26, 0x02, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x10 };
 
 #if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
 
@@ -301,6 +329,23 @@ int nk2_test_record_entry_free(
 	 "error",
 	 error );
 
+	result = libnk2_record_entry_free(
+	          &record_entry,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "record_entry",
+	 record_entry );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	result = libnk2_record_entry_free(
@@ -382,6 +427,27 @@ int nk2_test_internal_record_entry_free(
 	 "result",
 	 result,
 	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "record_entry",
+	 record_entry );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_internal_record_entry_free(
+	          (libnk2_internal_record_entry_t **) &record_entry,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "record_entry",
+	 record_entry );
 
 	NK2_TEST_ASSERT_IS_NULL(
 	 "error",
@@ -575,7 +641,25 @@ int nk2_test_record_entry_read_data(
 	}
 #endif /* defined( HAVE_NK2_TEST_MEMORY ) */
 
-/* TODO test libnk2_mapi_value_get_data_size failing */
+	/* Test error case where value type is unsupported
+	 */
+	result = libnk2_record_entry_read_data(
+	          record_entry,
+	          nk2_test_record_entry_error_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Clean up
 	 */
@@ -717,13 +801,44 @@ int nk2_test_record_entry_read_file_io_handle(
 	libcerror_error_free(
 	 &error );
 
-#if defined( TODO )
-/* TODO fix failing test */
+	/* Clean up file IO handle
+	 */
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 #if defined( HAVE_NK2_TEST_MEMORY )
 
 	/* Test libnk2_record_entry_read_file_io_handle with malloc failing
 	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_record_entry_string_unicode_data1,
+	          46,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	nk2_test_malloc_attempts_before_fail = 0;
 
 	result = libnk2_record_entry_read_file_io_handle(
@@ -749,11 +864,56 @@ int nk2_test_record_entry_read_file_io_handle(
 		libcerror_error_free(
 		 &error );
 	}
-#endif /* defined( HAVE_NK2_TEST_MEMORY ) */
-#endif
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
 
-	/* Clean up file IO handle
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#endif /* defined( HAVE_NK2_TEST_MEMORY ) */
+
+	/* Test fixed-size record entry
 	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_record_entry_32bit_integer_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_read_file_io_handle(
+	          record_entry,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	result = nk2_test_close_file_io_handle(
 	          &file_io_handle,
 	          &error );
@@ -920,7 +1080,158 @@ int nk2_test_record_entry_read_file_io_handle(
 	 "error",
 	 error );
 
-/* TODO test libnk2_record_entry_read_data failing */
+	/* Test invalid record entry data
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_record_entry_error_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_read_file_io_handle(
+	          record_entry,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test stored value data size is 0
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_record_entry_error_data2,
+	          20,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_read_file_io_handle(
+	          record_entry,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test stored value data size exceeds maximum
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_record_entry_error_data3,
+	          20,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_read_file_io_handle(
+	          record_entry,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Clean up
 	 */
@@ -2054,6 +2365,35 @@ int nk2_test_record_entry_get_data_as_32bit_integer(
 	 "error",
 	 error );
 
+	result = libnk2_record_entry_read_data(
+	          record_entry,
+	          nk2_test_record_entry_error_32bit_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_get_data_as_32bit_integer(
+	          record_entry,
+	          &value_32bit,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	result = libnk2_record_entry_get_data_as_32bit_integer(
@@ -2237,6 +2577,35 @@ int nk2_test_record_entry_get_data_as_64bit_integer(
 
 	/* Test regular cases
 	 */
+	result = libnk2_record_entry_get_data_as_64bit_integer(
+	          record_entry,
+	          &value_64bit,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_read_data(
+	          record_entry,
+	          nk2_test_record_entry_currency_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	result = libnk2_record_entry_get_data_as_64bit_integer(
 	          record_entry,
 	          &value_64bit,
@@ -2842,6 +3211,35 @@ int nk2_test_record_entry_get_data_as_size(
 	 "error",
 	 error );
 
+	result = libnk2_record_entry_read_data(
+	          record_entry,
+	          nk2_test_record_entry_64bit_integer_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_get_data_as_size(
+	          record_entry,
+	          &value_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	result = libnk2_record_entry_get_data_as_size(
@@ -3025,6 +3423,35 @@ int nk2_test_record_entry_get_data_as_floating_point(
 
 	/* Test regular cases
 	 */
+	result = libnk2_record_entry_get_data_as_floating_point(
+	          record_entry,
+	          &value_floating_point,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_record_entry_read_data(
+	          record_entry,
+	          nk2_test_record_entry_double_64bit_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	result = libnk2_record_entry_get_data_as_floating_point(
 	          record_entry,
 	          &value_floating_point,
@@ -3239,6 +3666,28 @@ int nk2_test_record_entry_get_data_as_utf8_string_size(
 	 "error",
 	 error );
 
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_ASCII;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_ascii_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 13;
+
+	result = libnk2_record_entry_get_data_as_utf8_string_size(
+	          record_entry,
+	          &utf8_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_UNICODE;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_unicode_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 26;
+
 	/* Test error cases
 	 */
 	result = libnk2_record_entry_get_data_as_utf8_string_size(
@@ -3274,6 +3723,27 @@ int nk2_test_record_entry_get_data_as_utf8_string_size(
 
 	libcerror_error_free(
 	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = 0;
+
+	result = libnk2_record_entry_get_data_as_utf8_string_size(
+	          record_entry,
+	          &utf8_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = LIBNK2_VALUE_TYPE_STRING_UNICODE;
 
 	/* Clean up
 	 */
@@ -3382,6 +3852,29 @@ int nk2_test_record_entry_get_data_as_utf8_string(
 	 "error",
 	 error );
 
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_ASCII;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_ascii_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 13;
+
+	result = libnk2_record_entry_get_data_as_utf8_string(
+	          record_entry,
+	          utf8_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_UNICODE;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_unicode_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 26;
+
 	/* Test error cases
 	 */
 	result = libnk2_record_entry_get_data_as_utf8_string(
@@ -3455,6 +3948,28 @@ int nk2_test_record_entry_get_data_as_utf8_string(
 
 	libcerror_error_free(
 	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = 0;
+
+	result = libnk2_record_entry_get_data_as_utf8_string(
+	          record_entry,
+	          utf8_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = LIBNK2_VALUE_TYPE_STRING_UNICODE;
 
 	/* Clean up
 	 */
@@ -3561,6 +4076,28 @@ int nk2_test_record_entry_get_data_as_utf16_string_size(
 	 "error",
 	 error );
 
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_ASCII;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_ascii_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 13;
+
+	result = libnk2_record_entry_get_data_as_utf16_string_size(
+	          record_entry,
+	          &utf16_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_UNICODE;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_unicode_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 26;
+
 	/* Test error cases
 	 */
 	result = libnk2_record_entry_get_data_as_utf16_string_size(
@@ -3596,6 +4133,27 @@ int nk2_test_record_entry_get_data_as_utf16_string_size(
 
 	libcerror_error_free(
 	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = 0;
+
+	result = libnk2_record_entry_get_data_as_utf16_string_size(
+	          record_entry,
+	          &utf16_string_size,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = LIBNK2_VALUE_TYPE_STRING_UNICODE;
 
 	/* Clean up
 	 */
@@ -3704,6 +4262,29 @@ int nk2_test_record_entry_get_data_as_utf16_string(
 	 "error",
 	 error );
 
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_ASCII;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_ascii_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 13;
+
+	result = libnk2_record_entry_get_data_as_utf16_string(
+	          record_entry,
+	          utf16_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_STRING_UNICODE;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = &( nk2_test_record_entry_string_unicode_data1[ 20 ] );
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 26;
+
 	/* Test error cases
 	 */
 	result = libnk2_record_entry_get_data_as_utf16_string(
@@ -3777,6 +4358,28 @@ int nk2_test_record_entry_get_data_as_utf16_string(
 
 	libcerror_error_free(
 	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = 0;
+
+	result = libnk2_record_entry_get_data_as_utf16_string(
+	          record_entry,
+	          utf16_string,
+	          32,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = LIBNK2_VALUE_TYPE_STRING_UNICODE;
 
 	/* Clean up
 	 */
@@ -3865,9 +4468,36 @@ int nk2_test_record_entry_get_data_as_guid(
 	 "error",
 	 error );
 
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type      = LIBNK2_VALUE_TYPE_GUID;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data      = nk2_test_record_entry_guid_data1;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 16;
+
 	/* Test regular cases
 	 */
-/* TODO implement */
+	result = libnk2_record_entry_get_data_as_guid(
+	          record_entry,
+	          guid_data,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          guid_data,
+	          nk2_test_record_entry_guid_data1,
+	          16 );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
 
 	/* Test error cases
 	 */
@@ -3943,6 +4573,28 @@ int nk2_test_record_entry_get_data_as_guid(
 	libcerror_error_free(
 	 &error );
 
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = 0;
+
+	result = libnk2_record_entry_get_data_as_guid(
+	          record_entry,
+	          guid_data,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	( (libnk2_internal_record_entry_t *) record_entry )->value_type = LIBNK2_VALUE_TYPE_GUID;
+
 	( (libnk2_internal_record_entry_t *) record_entry )->value_data = NULL;
 
 	result = libnk2_record_entry_get_data_as_guid(
@@ -3963,7 +4615,7 @@ int nk2_test_record_entry_get_data_as_guid(
 	libcerror_error_free(
 	 &error );
 
-	( (libnk2_internal_record_entry_t *) record_entry )->value_data = ( (libnk2_internal_record_entry_t *) record_entry )->value_data_array;
+	( (libnk2_internal_record_entry_t *) record_entry )->value_data = nk2_test_record_entry_guid_data1;
 
 	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 0;
 
@@ -3986,6 +4638,38 @@ int nk2_test_record_entry_get_data_as_guid(
 	 &error );
 
 	( (libnk2_internal_record_entry_t *) record_entry )->value_data_size = 16;
+
+#if defined( HAVE_NK2_TEST_MEMORY )
+
+	/* Test libnk2_record_entry_get_data_as_guid with memcpy failing
+	 */
+	nk2_test_memcpy_attempts_before_fail = 0;
+
+	result = libnk2_record_entry_get_data_as_guid(
+	          record_entry,
+	          guid_data,
+	          16,
+	          &error );
+
+	if( nk2_test_memcpy_attempts_before_fail != -1 )
+	{
+		nk2_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		NK2_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		NK2_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_NK2_TEST_MEMORY ) */
 
 	/* Clean up
 	 */

@@ -238,8 +238,28 @@ on_error:
 int nk2_test_io_handle_free(
      void )
 {
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error      = NULL;
+	libnk2_io_handle_t *io_handle = NULL;
+	int result                    = 0;
+
+	/* Test regular cases
+	 */
+	result = libnk2_io_handle_free(
+	          &io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "io_handle",
+	 io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */

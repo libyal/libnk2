@@ -49,6 +49,9 @@ int libnk2_check_file_signature_file_io_handle(
 
 #endif /* !defined( LIBNK2_HAVE_BFIO ) */
 
+uint8_t nk2_test_support_data1[ 16 ] = {
+	0x0d, 0xf0, 0xad, 0xba, 0x0a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 };
+
 /* Tests the libnk2_get_version function
  * Returns 1 if successful or 0 if not
  */
@@ -279,6 +282,22 @@ int nk2_test_check_file_signature(
 	libcerror_error_free(
 	 &error );
 
+	result = libnk2_check_file_signature(
+	          "nonexistent.nk2",
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	if( source != NULL )
 	{
 #if defined( HAVE_NK2_TEST_MEMORY )
@@ -389,6 +408,22 @@ int nk2_test_check_file_signature_wide(
 
 	result = libnk2_check_file_signature_wide(
 	          L"",
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_check_file_signature_wide(
+	          L"nonexistent.nk2",
 	          &error );
 
 	NK2_TEST_ASSERT_EQUAL_INT(
@@ -697,6 +732,153 @@ int nk2_test_check_file_signature_file_io_handle(
 	 "error",
 	 error );
 
+	/* Test check file signature with unopened file IO handle
+	 */
+	result = libbfio_memory_range_initialize(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          nk2_test_support_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          empty_block,
+	          1,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test check file signature with unopened file IO handle with no filename set
+	 */
+	result = libbfio_file_initialize(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	return( 1 );
 
 on_error:
@@ -726,8 +908,12 @@ int main(
      char * const argv[] )
 #endif
 {
+	FILE *file_stream          = NULL;
 	system_character_t *source = NULL;
 	system_integer_t option    = 0;
+	size_t write_count         = 0;
+	int remove_source          = 0;
+	int result                 = 0;
 
 	while( ( option = nk2_test_getopt(
 	                   argc,
@@ -768,6 +954,40 @@ int main(
 
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
 
+	if( source == NULL )
+	{
+		file_stream = file_stream_open(
+		               "nk2_test_support.nk2",
+		               FILE_STREAM_BINARY_OPEN_WRITE );
+
+		NK2_TEST_ASSERT_IS_NOT_NULL(
+		 "file_stream",
+		 file_stream );
+
+		remove_source = 1;
+
+		write_count = file_stream_write(
+		               file_stream,
+		               nk2_test_support_data1,
+		               16 );
+
+		NK2_TEST_ASSERT_EQUAL_SIZE(
+		 "write_count",
+		 write_count,
+		 (size_t) 16 );
+
+		result = file_stream_close(
+		          file_stream );
+
+		file_stream = NULL;
+
+		NK2_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 0 );
+
+		source = _SYSTEM_STRING( "nk2_test_support.nk2" );
+	}
 	NK2_TEST_RUN_WITH_ARGS(
 	 "libnk2_check_file_signature",
 	 nk2_test_check_file_signature,
@@ -787,11 +1007,26 @@ int main(
 	 nk2_test_check_file_signature_file_io_handle,
 	 source );
 
+	if( remove_source != 0 )
+	{
+		remove(
+		 "nk2_test_support.nk2" );
+	}
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 
 	return( EXIT_SUCCESS );
 
 on_error:
+	if( file_stream != NULL )
+	{
+		file_stream_close(
+		 file_stream );
+	}
+	if( remove_source != 0 )
+	{
+		remove(
+		 "nk2_test_support.nk2" );
+	}
 	return( EXIT_FAILURE );
 }
 

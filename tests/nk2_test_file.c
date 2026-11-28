@@ -65,6 +65,17 @@ int libnk2_file_open_file_io_handle(
 #define NK2_TEST_FILE_VERBOSE
  */
 
+uint8_t nk2_test_file_data1[ 48 ] = {
+	0x0d, 0xf0, 0xad, 0xba, 0x0a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x15, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x1f, 0x00, 0x01, 0x60, 0x94, 0xfd, 0x13, 0x00 };
+
+uint8_t nk2_test_file_items_empty_data1[ 4 ] = {
+	0x00, 0x00, 0x00, 0x00 };
+
+uint8_t nk2_test_file_error_data1[ 16 ] = {
+	0xff, 0xff, 0xff, 0xff, 0x0a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 };
+
 /* Creates and opens a source file
  * Returns 1 if successful or -1 on error
  */
@@ -201,7 +212,7 @@ int nk2_test_file_initialize(
 	int result                      = 0;
 
 #if defined( HAVE_NK2_TEST_MEMORY )
-	int number_of_malloc_fail_tests = 1;
+	int number_of_malloc_fail_tests = 3;
 	int number_of_memset_fail_tests = 1;
 	int test_number                 = 0;
 #endif
@@ -392,7 +403,27 @@ int nk2_test_file_free(
      void )
 {
 	libcerror_error_t *error = NULL;
+	libnk2_file_t *file      = NULL;
 	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libnk2_file_free(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */
@@ -469,6 +500,26 @@ int nk2_test_file_open(
 	 "error",
 	 error );
 
+	/* Test error case with non-existent file
+	 */
+	result = libnk2_file_open(
+	          file,
+	          "nonexistent.nk2",
+	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Test open
 	 */
 	result = libnk2_file_open(
@@ -510,6 +561,42 @@ int nk2_test_file_open(
 	          file,
 	          NULL,
 	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_open(
+	          file,
+	          narrow_source,
+	          0,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_open(
+	          file,
+	          narrow_source,
+	          LIBNK2_ACCESS_FLAG_WRITE,
 	          &error );
 
 	NK2_TEST_ASSERT_EQUAL_INT(
@@ -646,6 +733,26 @@ int nk2_test_file_open_wide(
 	 "error",
 	 error );
 
+	/* Test error case with non-existent file
+	 */
+	result = libnk2_file_open_wide(
+	          file,
+	          L"nonexistent.nk2",
+	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Test open
 	 */
 	result = libnk2_file_open_wide(
@@ -687,6 +794,42 @@ int nk2_test_file_open_wide(
 	          file,
 	          NULL,
 	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_open_wide(
+	          file,
+	          wide_source,
+	          0,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_open_wide(
+	          file,
+	          wide_source,
+	          LIBNK2_ACCESS_FLAG_WRITE,
 	          &error );
 
 	NK2_TEST_ASSERT_EQUAL_INT(
@@ -850,23 +993,6 @@ int nk2_test_file_open_file_io_handle(
 	 "error",
 	 error );
 
-	/* Test open
-	 */
-	result = libnk2_file_open_file_io_handle(
-	          file,
-	          file_io_handle,
-	          LIBNK2_OPEN_READ,
-	          &error );
-
-	NK2_TEST_ASSERT_EQUAL_INT(
-	 "result",
-	 result,
-	 1 );
-
-	NK2_TEST_ASSERT_IS_NULL(
-	 "error",
-	 error );
-
 	/* Test error cases
 	 */
 	result = libnk2_file_open_file_io_handle(
@@ -908,6 +1034,42 @@ int nk2_test_file_open_file_io_handle(
 	result = libnk2_file_open_file_io_handle(
 	          file,
 	          file_io_handle,
+	          0,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          LIBNK2_ACCESS_FLAG_WRITE,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
 	          -1,
 	          &error );
 
@@ -922,6 +1084,23 @@ int nk2_test_file_open_file_io_handle(
 
 	libcerror_error_free(
 	 &error );
+
+	/* Test open
+	 */
+	result = libnk2_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test open when already opened
 	 */
@@ -972,12 +1151,231 @@ int nk2_test_file_open_file_io_handle(
 	 1 );
 
 	NK2_TEST_ASSERT_IS_NULL(
-         "file_io_handle",
-         file_io_handle );
+	 "file_io_handle",
+	 file_io_handle );
 
-        NK2_TEST_ASSERT_IS_NULL(
-         "error",
-         error );
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test open with already open file IO handle
+	 */
+	result = libnk2_file_initialize(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_file_data1,
+	          48,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_close(
+	          file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test open with unopened file IO handle containing invalid data
+	 */
+	result = libbfio_memory_range_initialize(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          nk2_test_file_error_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test open with unopened file IO handle with no filename set
+	 */
+	result = libbfio_file_initialize(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          LIBNK2_OPEN_READ,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_free(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	return( 1 );
 
@@ -1009,6 +1407,7 @@ int nk2_test_file_close(
      void )
 {
 	libcerror_error_t *error = NULL;
+	libnk2_file_t *file      = NULL;
 	int result               = 0;
 
 	/* Test error cases
@@ -1029,6 +1428,56 @@ int nk2_test_file_close(
 	libcerror_error_free(
 	 &error );
 
+	result = libnk2_file_initialize(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_close(
+	          file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_free(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	return( 1 );
 
 on_error:
@@ -1036,6 +1485,12 @@ on_error:
 	{
 		libcerror_error_free(
 		 &error );
+	}
+	if( file != NULL )
+	{
+		libnk2_file_free(
+		 &file,
+		 NULL );
 	}
 	return( 0 );
 }
@@ -1187,8 +1642,12 @@ on_error:
 int nk2_test_file_signal_abort(
      libnk2_file_t *file )
 {
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error      = NULL;
+	int result                    = 0;
+
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+	libnk2_io_handle_t *io_handle = NULL;
+#endif
 
 	/* Test regular cases
 	 */
@@ -1223,6 +1682,32 @@ int nk2_test_file_signal_abort(
 	libcerror_error_free(
 	 &error );
 
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+
+	io_handle = ( (libnk2_internal_file_t *) file )->io_handle;
+
+	( (libnk2_internal_file_t *) file )->io_handle = NULL;
+
+	result = libnk2_file_signal_abort(
+	          file,
+	          &error );
+
+	( (libnk2_internal_file_t *) file )->io_handle = io_handle;
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT ) */
+
 	return( 1 );
 
 on_error:
@@ -1234,6 +1719,769 @@ on_error:
 	return( 0 );
 }
 
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+
+/* Tests the libnk2_file_open_read function
+ * Returns 1 if successful or 0 if not
+ */
+int nk2_test_file_open_read(
+     void )
+{
+	libbfio_handle_t *file_io_handle = NULL;
+	libcerror_error_t *error         = NULL;
+	libnk2_file_t *file              = NULL;
+	libnk2_io_handle_t *io_handle    = NULL;
+	int result                       = 0;
+
+#if defined( HAVE_NK2_TEST_MEMORY )
+	int number_of_malloc_fail_tests  = 5;
+	int test_number                  = 0;
+#endif
+
+	/* Initialize test
+	 */
+	result = libnk2_file_initialize(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Initialize file IO handle
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_file_data1,
+	          48,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libnk2_file_open_read(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libnk2_file_open_read(
+	          NULL,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	io_handle = ( (libnk2_internal_file_t *) file )->io_handle;
+
+	( (libnk2_internal_file_t *) file )->io_handle = NULL;
+
+	result = libnk2_file_open_read(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          &error );
+
+	( (libnk2_internal_file_t *) file )->io_handle = io_handle;
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test invalid file header
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_file_error_data1,
+	          16,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_open_read(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test data too small for items
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_file_data1,
+	          20,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_open_read(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test data too small for file footer
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_file_data1,
+	          40,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_open_read(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_NK2_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libnk2_file_open_read with malloc failing
+		 */
+		result = nk2_test_open_file_io_handle(
+		          &file_io_handle,
+		          nk2_test_file_data1,
+		          48,
+		          &error );
+
+		NK2_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		NK2_TEST_ASSERT_IS_NOT_NULL(
+		 "file_io_handle",
+		 file_io_handle );
+
+		NK2_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+
+		nk2_test_malloc_attempts_before_fail = test_number;
+
+		result = libnk2_file_open_read(
+		          (libnk2_internal_file_t *) file,
+		          file_io_handle,
+		          &error );
+
+		if( nk2_test_malloc_attempts_before_fail != -1 )
+		{
+			nk2_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			NK2_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			NK2_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+		result = nk2_test_close_file_io_handle(
+		          &file_io_handle,
+		          &error );
+
+		NK2_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 0 );
+
+		NK2_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+	}
+#endif /* defined( HAVE_NK2_TEST_MEMORY ) */
+
+	/* Clean up
+	 */
+	result = libnk2_file_free(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( file != NULL )
+	{
+		libnk2_file_free(
+		 &file,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libnk2_file_read_items function
+ * Returns 1 if successful or 0 if not
+ */
+int nk2_test_file_read_items(
+     void )
+{
+	libbfio_handle_t *file_io_handle = NULL;
+	libcerror_error_t *error         = NULL;
+	libnk2_file_t *file              = NULL;
+	int result                       = 0;
+
+#if defined( HAVE_NK2_TEST_MEMORY )
+	int number_of_malloc_fail_tests  = 3;
+	int test_number                  = 0;
+#endif
+
+	/* Initialize test
+	 */
+	result = libnk2_file_initialize(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Initialize file IO handle
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          &( nk2_test_file_data1[ 16 ] ),
+	          20,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libnk2_file_read_items(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          1,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libnk2_file_read_items(
+	          NULL,
+	          file_io_handle,
+	          1,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test item with 0 record entries
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          nk2_test_file_items_empty_data1,
+	          4,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_read_items(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          1,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test data too small for number of record entries
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          &( nk2_test_file_data1[ 16 ] ),
+	          2,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_read_items(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          1,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test data too small for record entries
+	 */
+	result = nk2_test_open_file_io_handle(
+	          &file_io_handle,
+	          &( nk2_test_file_data1[ 16 ] ),
+	          8,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_read_items(
+	          (libnk2_internal_file_t *) file,
+	          file_io_handle,
+	          1,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = nk2_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_NK2_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libnk2_file_read_items with malloc failing
+		 */
+		result = nk2_test_open_file_io_handle(
+		          &file_io_handle,
+		          &( nk2_test_file_data1[ 16 ] ),
+		          20,
+		          &error );
+
+		NK2_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		NK2_TEST_ASSERT_IS_NOT_NULL(
+		 "file_io_handle",
+		 file_io_handle );
+
+		NK2_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+
+		nk2_test_malloc_attempts_before_fail = test_number;
+
+		result = libnk2_file_read_items(
+		          (libnk2_internal_file_t *) file,
+		          file_io_handle,
+		          1,
+		          &error );
+
+		if( nk2_test_malloc_attempts_before_fail != -1 )
+		{
+			nk2_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			NK2_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			NK2_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+		result = nk2_test_close_file_io_handle(
+		          &file_io_handle,
+		          &error );
+
+		NK2_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 0 );
+
+		NK2_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+	}
+#endif /* defined( HAVE_NK2_TEST_MEMORY ) */
+
+	/* Clean up
+	 */
+	result = libnk2_file_free(
+	          &file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "file",
+	 file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( file != NULL )
+	{
+		libnk2_file_free(
+		 &file,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT ) */
+
 /* Tests the libnk2_file_get_ascii_codepage function
  * Returns 1 if successful or 0 if not
  */
@@ -1244,6 +2492,10 @@ int nk2_test_file_get_ascii_codepage(
 	int ascii_codepage        = 0;
 	int ascii_codepage_is_set = 0;
 	int result                = 0;
+
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+	libnk2_io_handle_t *io_handle = NULL;
+#endif
 
 	/* Test regular cases
 	 */
@@ -1301,6 +2553,33 @@ int nk2_test_file_get_ascii_codepage(
 		libcerror_error_free(
 		 &error );
 	}
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+
+	io_handle = ( (libnk2_internal_file_t *) file )->io_handle;
+
+	( (libnk2_internal_file_t *) file )->io_handle = NULL;
+
+	result = libnk2_file_get_ascii_codepage(
+	          file,
+	          &ascii_codepage,
+	          &error );
+
+	( (libnk2_internal_file_t *) file )->io_handle = io_handle;
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT ) */
+
 	return( 1 );
 
 on_error:
@@ -1354,10 +2633,14 @@ int nk2_test_file_set_ascii_codepage(
 		LIBNK2_CODEPAGE_KOI8_R,
 		LIBNK2_CODEPAGE_KOI8_U };
 
-	libcerror_error_t *error = NULL;
-	int codepage             = 0;
-	int index                = 0;
-	int result               = 0;
+	libcerror_error_t *error      = NULL;
+	int codepage                  = 0;
+	int index                     = 0;
+	int result                    = 0;
+
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+	libnk2_io_handle_t *io_handle = NULL;
+#endif
 
 	/* Test set ASCII codepage
 	 */
@@ -1423,6 +2706,33 @@ int nk2_test_file_set_ascii_codepage(
 		libcerror_error_free(
 		 &error );
 	}
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+
+	io_handle = ( (libnk2_internal_file_t *) file )->io_handle;
+
+	( (libnk2_internal_file_t *) file )->io_handle = NULL;
+
+	result = libnk2_file_set_ascii_codepage(
+	          file,
+	          LIBNK2_CODEPAGE_ASCII,
+	          &error );
+
+	( (libnk2_internal_file_t *) file )->io_handle = io_handle;
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT ) */
+
 	/* Clean up
 	 */
 	result = libnk2_file_set_ascii_codepage(
@@ -1457,6 +2767,7 @@ int nk2_test_file_get_modification_time(
      libnk2_file_t *file )
 {
 	libcerror_error_t *error     = NULL;
+	libnk2_file_t *empty_file    = NULL;
 	uint64_t modification_time   = 0;
 	int modification_time_is_set = 0;
 	int result                   = 0;
@@ -1478,6 +2789,56 @@ int nk2_test_file_get_modification_time(
 	 error );
 
 	modification_time_is_set = result;
+
+	/* Test unopened file case
+	 */
+	result = libnk2_file_initialize(
+	          &empty_file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "empty_file",
+	 empty_file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_get_modification_time(
+	          empty_file,
+	          &modification_time,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_free(
+	          &empty_file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "empty_file",
+	 empty_file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */
@@ -1524,6 +2885,12 @@ on_error:
 	{
 		libcerror_error_free(
 		 &error );
+	}
+	if( empty_file != NULL )
+	{
+		libnk2_file_free(
+		 &empty_file,
+		 NULL );
 	}
 	return( 0 );
 }
@@ -1612,9 +2979,10 @@ on_error:
 int nk2_test_file_get_item(
      libnk2_file_t *file )
 {
-	libcerror_error_t *error = NULL;
-	libnk2_item_t *item      = 0;
-	int result               = 0;
+	libcerror_error_t *error  = NULL;
+	libnk2_file_t *empty_file = NULL;
+	libnk2_item_t *item       = NULL;
+	int result                = 0;
 
 	/* Test regular cases
 	 */
@@ -1718,6 +3086,84 @@ int nk2_test_file_get_item(
 	libcerror_error_free(
 	 &error );
 
+	item = (libnk2_item_t *) 0x12345678UL;
+
+	result = libnk2_file_get_item(
+	          file,
+	          0,
+	          &item,
+	          &error );
+
+	item = NULL;
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_initialize(
+	          &empty_file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "empty_file",
+	 empty_file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libnk2_file_get_item(
+	          empty_file,
+	          0,
+	          &item,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "item",
+	 item );
+
+	NK2_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libnk2_file_free(
+	          &empty_file,
+	          &error );
+
+	NK2_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "empty_file",
+	 empty_file );
+
+	NK2_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	return( 1 );
 
 on_error:
@@ -1725,6 +3171,12 @@ on_error:
 	{
 		libcerror_error_free(
 		 &error );
+	}
+	if( empty_file != NULL )
+	{
+		libnk2_file_free(
+		 &empty_file,
+		 NULL );
 	}
 	return( 0 );
 }
@@ -1744,9 +3196,12 @@ int main(
 	libbfio_handle_t *file_io_handle = NULL;
 	libcerror_error_t *error         = NULL;
 	libnk2_file_t *file              = NULL;
+	FILE *file_stream                = NULL;
 	system_character_t *source       = NULL;
 	system_integer_t option          = 0;
 	size_t string_length             = 0;
+	size_t write_count               = 0;
+	int remove_source                = 0;
 	int result                       = 0;
 
 	while( ( option = nk2_test_getopt(
@@ -1786,7 +3241,53 @@ int main(
 	 "libnk2_file_free",
 	 nk2_test_file_free );
 
+#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
+
+	NK2_TEST_RUN(
+	 "libnk2_file_open_read",
+	 nk2_test_file_open_read );
+
+	NK2_TEST_RUN(
+	 "libnk2_file_read_items",
+	 nk2_test_file_read_items );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT ) */
+
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
+	if( source == NULL )
+	{
+		file_stream = file_stream_open(
+		               "nk2_test_file.nk2",
+		               FILE_STREAM_BINARY_OPEN_WRITE );
+
+		NK2_TEST_ASSERT_IS_NOT_NULL(
+		 "file_stream",
+		 file_stream );
+
+		remove_source = 1;
+
+		write_count = file_stream_write(
+		               file_stream,
+		               nk2_test_file_data1,
+		               48 );
+
+		NK2_TEST_ASSERT_EQUAL_SIZE(
+		 "write_count",
+		 write_count,
+		 (size_t) 48 );
+
+		result = file_stream_close(
+		          file_stream );
+
+		file_stream = NULL;
+
+		NK2_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 0 );
+
+		source = _SYSTEM_STRING( "nk2_test_file.nk2" );
+	}
 	if( source != NULL )
 	{
 		result = libbfio_file_initialize(
@@ -1798,13 +3299,13 @@ int main(
 		 result,
 		 1 );
 
-	        NK2_TEST_ASSERT_IS_NOT_NULL(
-	         "file_io_handle",
-	         file_io_handle );
+		NK2_TEST_ASSERT_IS_NOT_NULL(
+		 "file_io_handle",
+		 file_io_handle );
 
-	        NK2_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		NK2_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		string_length = system_string_length(
 		                 source );
@@ -1827,9 +3328,9 @@ int main(
 		 result,
 		 1 );
 
-	        NK2_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		NK2_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		result = libnk2_check_file_signature_file_io_handle(
 		          file_io_handle,
@@ -1899,12 +3400,6 @@ int main(
 		 nk2_test_file_signal_abort,
 		 file );
 
-#if defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT )
-
-		/* TODO: add tests for libnk2_file_open_read */
-
-#endif /* defined( __GNUC__ ) && !defined( LIBNK2_DLL_IMPORT ) */
-
 		NK2_TEST_RUN_WITH_ARGS(
 		 "libnk2_file_get_ascii_codepage",
 		 nk2_test_file_get_ascii_codepage,
@@ -1961,12 +3456,17 @@ int main(
 		 1 );
 
 		NK2_TEST_ASSERT_IS_NULL(
-	         "file_io_handle",
-	         file_io_handle );
+		 "file_io_handle",
+		 file_io_handle );
 
-	        NK2_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		NK2_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+	}
+	if( remove_source != 0 )
+	{
+		remove(
+		 "nk2_test_file.nk2" );
 	}
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 
@@ -1989,6 +3489,16 @@ on_error:
 		libbfio_handle_free(
 		 &file_io_handle,
 		 NULL );
+	}
+	if( file_stream != NULL )
+	{
+		file_stream_close(
+		 file_stream );
+	}
+	if( remove_source != 0 )
+	{
+		remove(
+		 "nk2_test_file.nk2" );
 	}
 	return( EXIT_FAILURE );
 }
